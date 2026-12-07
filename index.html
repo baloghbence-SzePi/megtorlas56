@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1956 – A megtorlás titkos aktái | Digitális Szabadulószoba</title>
+  <style>
+    :root {
+      --bg-dark: #11161d;
+      --bg-panel: #1b222c;
+      --bg-paper: #f5efe2;
+      --paper-ink: #1e2226;
+      --paper-muted: #57534e;
+      --accent-red: #b91c1c;
+      --accent-red-soft: #fee2e2;
+      --accent-amber: #d97706;
+      --accent-gold: #f59e0b;
+      --accent-green: #15803d;
+      --accent-green-soft: #dcfce7;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-paper: #d6cbb8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0%, #0d1117 80%);
+      color: #f3f4f6;
+      min-height: 100vh;
+      padding: 18px 14px 56px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* TANÁRI VEZÉRLŐPULT SÁV */
+    .teacher-bar {
+      background: linear-gradient(135deg, #1e3a8a, #172554);
+      border: 2px solid #60a5fa;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .teacher-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(96, 165, 250, 0.22);
+      border: 1px solid #93c5fd;
+      color: #dbeafe;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .teacher-nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .t-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .t-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .t-btn.active {
+      background: #f59e0b;
+      color: #111827;
+      border-color: #fbbf24;
+    }
+
+    .t-btn-hint {
+      background: #10b981;
+      color: #064e3b;
+      border-color: #34d399;
+    }
+
+    .t-btn-hint:hover {
+      background: #34d399;
+    }
+
+    .teacher-solution-box {
+      margin-top: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #e0f2fe;
+    }
+
+    /* FEJLÉC */
+    .top-header {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .archive-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      background: rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .top-header h1 {
+      font-size: clamp(1.3rem, 3.2vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: #f9fafb;
+    }
+
+    .top-header p {
+      font-size: 0.88rem;
+      color: #9ca3af;
+    }
+
+    .teacher-trigger-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .teacher-trigger-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    /* ÁLLAPOTSÁV JÁTÉK KÖZBEN */
+    .hud-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hud-team {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .hud-team span {
+      color: #fbbf24;
+    }
+
+    .room-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: #374151;
+      color: #9ca3af;
+      border: 2px solid transparent;
+    }
+
+    .step-pill.done {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .step-pill.current {
+      background: #d97706;
+      color: #111827;
+      border-color: #fde68a;
+      transform: scale(1.08);
+    }
+
+    .hud-timers {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      background: #111827;
+      border: 1px solid #374151;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #f3f4f6;
+    }
+
+    /* IRATTÁRI PAPÍR KÁRTYA */
+    .dossier-card {
+      background: var(--bg-paper);
+      color: var(--paper-ink);
+      border: 2px solid var(--border-paper);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+    }
+
+    .dossier-header {
+      border-bottom: 2px dashed #c7baa4;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .room-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #292524;
+      color: #fef3c7;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .stamp-classified {
+      border: 2px solid var(--accent-red);
+      color: var(--accent-red);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 6px;
+      transform: rotate(-2deg);
+    }
+
+    .dossier-card h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #1c1917;
+      margin-bottom: 8px;
+    }
+
+    .briefing-box {
+      background: #ebe3d3;
+      border-left: 4px solid #78350f;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.93rem;
+      color: #292524;
+      margin-bottom: 20px;
+    }
+
+    /* ŰRLAP MEZŐK */
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .pair-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #44403c;
+      margin-bottom: 6px;
+    }
+
+    .paper-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #b8ab96;
+      background: #ffffff;
+      color: #1c1917;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .paper-input:focus {
+      border-color: #92400e;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+    }
+
+    /* GOMBOK */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.1s, background 0.15s, opacity 0.15s;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-dark {
+      background: #1c1917;
+      color: #fef3c7;
+      border-color: #1c1917;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #292524;
+    }
+
+    .btn-amber {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #b45309;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: #b45309;
+    }
+
+    .btn-green {
+      background: #15803d;
+      color: #ffffff;
+      border-color: #166534;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-outline-paper {
+      background: #ffffff;
+      color: #292524;
+      border-color: #a89c87;
+    }
+
+    .btn-outline-paper:hover:not(:disabled) {
+      background: #ebe3d3;
+    }
+
+    /* VISSZAJELZŐ ÜZENETEK */
+    .alert-box {
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-size: 0.91rem;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+
+    .alert-error {
+      background: var(--accent-red-soft);
+      border: 1.5px solid #ef4444;
+      color: #7f1d1d;
+    }
+
+    .alert-success {
+      background: var(--accent-green-soft);
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+
+    /* 1. SZOBA: KÁRTYARENDEZŐ */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .order-item {
+      background: #ffffff;
+      border: 1.5px solid #c7baa4;
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: grab;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .order-item:hover {
+      border-color: #92400e;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .order-num-badge {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #292524;
+      color: #fbbf24;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .order-text {
+      flex: 1;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: #1c1917;
+    }
+
+    .order-arrows {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .arrow-btn {
+      background: #f3ede0;
+      border: 1px solid #bfb39e;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      background: #e2d7c1;
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* 2. SZOBA: CENZÚRÁZOTT JELENTÉS */
+    .report-sheet {
+      background: #fffdf9;
+      border: 1.5px solid #c7baa4;
+      border-radius: 13px;
+      padding: 18px;
+      font-size: 0.96rem;
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 155px;
+      padding: 2px 10px;
+      margin: 2px 4px;
+      border-radius: 7px;
+      border: 2px dashed #78350f;
+      background: #fef3c7;
+      color: #78350f;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s;
+    }
+
+    .blank-slot.active-slot {
+      border-style: solid;
+      background: #fde68a;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
+    }
+
+    .blank-slot.filled {
+      background: #292524;
+      color: #fef3c7;
+      border-style: solid;
+      border-color: #292524;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #ebe3d3;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .bank-chip {
+      background: #ffffff;
+      border: 1.5px solid #a89c87;
+      color: #1c1917;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .bank-chip:hover {
+      background: #292524;
+      color: #ffffff;
+      border-color: #292524;
+    }
+
+    /* 3. SZOBA: SORTÜZEK KAPCSOLÓPANEL */
+    .dispatch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .dispatch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dispatch-card {
+      background: #ffffff;
+      border: 1.5px solid #c7baa4;
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dispatch-city {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #1c1917;
+    }
+
+    .dispatch-desc {
+      font-size: 0.85rem;
+      color: #57534e;
+    }
+
+    .date-dial-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f3ede0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #d6cbb8;
+    }
+
+    .date-value {
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: #991b1b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4. SZOBA: 4 TÁRCSÁS KOMBINÁCIÓS ZÁR */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .combo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dial-box {
+      background: #1c1917;
+      color: #f5f5f4;
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      border: 2px solid #44403c;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dial-question {
+      font-size: 0.8rem;
+      color: #d6d3d1;
+      line-height: 1.35;
+    }
+
+    .dial-unit-hint {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    .dial-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .dial-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #78716c;
+      background: #292524;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .dial-btn:hover {
+      background: #44403c;
+    }
+
+    .dial-digit {
+      width: 42px;
+      height: 48px;
+      background: #fafaf9;
+      color: #1c1917;
+      border-radius: 9px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 5. SZOBA: SZEMÉLYI AKTÁK SZORTÍROZÁSA */
+    .files-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .person-file-card {
+      background: #ffffff;
+      border: 1.5px solid #a89c87;
+      border-radius: 11px;
+      padding: 10px 13px;
+      flex: 1 1 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .person-title {
+      font-weight: 900;
+      font-size: 0.94rem;
+      color: #1c1917;
+    }
+
+    .person-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .folder-choice-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .folder-choice-btn.selected-exec {
+      background: #991b1b;
+      color: #ffffff;
+      border-color: #7f1d1d;
+    }
+
+    .folder-choice-btn.selected-prison {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #172554;
+    }
+
+    .year-lock-row {
+      background: #ebe3d3;
+      border: 1.5px solid #c7baa4;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* ZSILIP / KÓDZÁR DOBOZ A TOVÁBBLÉPÉSHEZ */
+    .code-gate-box {
+      margin-top: 22px;
+      background: #1f2937;
+      color: #f9fafb;
+      border: 2px solid #4b5563;
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .code-gate-box.unlocked-ready {
+      border-color: #f59e0b;
+      background: #182232;
+    }
+
+    .revealed-code-banner {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1.5px solid #fbbf24;
+      color: #fef3c7;
+      border-radius: 11px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .code-big {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: #111827;
+      color: #fbbf24;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid #f59e0b;
+    }
+
+    .gate-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .gate-code-input {
+      flex: 1 1 180px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 2px solid #6b7280;
+      background: #111827;
+      color: #ffffff;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .gate-code-input:focus {
+      border-color: #fbbf24;
+    }
+
+    /* ÖSSZEGZŐ TÁBLÁZAT A PÁRNAK */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #c7baa4;
+    }
+
+    .summary-table th, .summary-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e7decb;
+      font-size: 0.92rem;
+    }
+
+    .summary-table th {
+      background: #292524;
+      color: #fef3c7;
+      font-weight: 800;
+    }
+
+    /* TANÁRI PIN MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: #1f2937;
+      color: #f9fafb;
+      border: 1.5px solid #4b5563;
+      border-radius: 18px;
+      padding: 22px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TANÁRI KEZELŐFELÜLET (CSAK A TANÁRI MÓD AKTIVÁLÁSA UTÁN LÁTSZIK) -->
+    <aside id="teacher-panel" class="teacher-bar hidden">
+      <div class="teacher-bar-top">
+        <div class="teacher-badge">🎓 Tanári kezelőfelület · Bemutató mód (nem ment a táblázatba)</div>
+        <button type="button" class="t-btn" onclick="exitTeacherMode()">✖️ Tanári mód bezárása</button>
+      </div>
+      <div class="teacher-nav-buttons">
+        <button type="button" class="t-btn" id="tnav-0" onclick="teacherJumpTo(0)">Kezdőlap</button>
+        <button type="button" class="t-btn" id="tnav-1" onclick="teacherJumpTo(1)">1. szoba</button>
+        <button type="button" class="t-btn" id="tnav-2" onclick="teacherJumpTo(2)">2. szoba</button>
+        <button type="button" class="t-btn" id="tnav-3" onclick="teacherJumpTo(3)">3. szoba</button>
+        <button type="button" class="t-btn" id="tnav-4" onclick="teacherJumpTo(4)">4. szoba</button>
+        <button type="button" class="t-btn" id="tnav-5" onclick="teacherJumpTo(5)">5. szoba</button>
+        <button type="button" class="t-btn" id="tnav-6" onclick="teacherJumpTo(6)">Záróképernyő</button>
+        <button type="button" class="t-btn t-btn-hint" id="t-btn-reveal" onclick="toggleTeacherSolution()">
+          💡 Megoldás &amp; kód mutatása
+        </button>
+      </div>
+      <div id="teacher-solution-box" class="teacher-solution-box hidden"></div>
+    </aside>
+
+    <!-- FŐ FEJLÉC -->
+    <header class="top-header">
+      <div>
+        <div class="archive-tag">Szigorúan titkos · 1956–1989 Irattár</div>
+        <h1>1956 – A megtorlás titkos aktái</h1>
+        <p>5 állomásos történelmi szabadulószoba párok részére</p>
+      </div>
+      <button type="button" class="teacher-trigger-btn" onclick="openTeacherModal()">
+        🎓 Tanári kezelőfelület
+      </button>
+    </header>
+
+    <!-- ÁLLAPOTSÁV (JÁTÉK KÖZBEN) -->
+    <div id="hud-bar" class="hud-bar hidden">
+      <div class="hud-team">
+        Páros: <span id="hud-names"></span>
+      </div>
+      <div class="room-stepper">
+        <span class="step-pill" id="step-1">1</span>
+        <span class="step-pill" id="step-2">2</span>
+        <span class="step-pill" id="step-3">3</span>
+        <span class="step-pill" id="step-4">4</span>
+        <span class="step-pill" id="step-5">5</span>
+      </div>
+      <div class="hud-timers">
+        <div class="timer-pill">Szoba: <span id="hud-room-timer">00:00</span></div>
+        <div class="timer-pill">Összesen: <span id="hud-total-timer">00:00</span></div>
+      </div>
+    </div>
+
+    <!-- 0. KEZDŐKÉPERNYŐ: PÁR NEVEINEK BEKÉRÉSE -->
+    <section id="screen-0" class="dossier-card">
+      <div class="dossier-header">
+        <span class="room-badge">Belépés az Irattárba</span>
+        <span class="stamp-classified">Zárolt dossziék</span>
+      </div>
+      <h2>Küldetés: A megtorlás éveinek rekonstruálása</h2>
+      <div class="briefing-box">
+        Öt egymásból nyíló páncélteremben az 1956-os forradalom leverését követő megtorlás titkos iratait találjátok. Minden szobában más típusú feladatot kell megoldanotok: a helyes megoldás felfed egy <strong>nyitókódot</strong>, amellyel beléphettek a következő terembe. A rendszer külön méri az egyes szobákban töltött időt is.
+      </div>
+
+      <div class="pair-grid">
+        <div>
+          <label class="field-label" for="student1-input">1. tanuló neve *</label>
+          <input type="text" id="student1-input" class="paper-input" placeholder="Pl. Nagy Eszter"
+            onkeydown="if(event.key==='Enter') document.getElementById('student2-input').focus()" />
+        </div>
+        <div>
+          <label class="field-label" for="student2-input">2. tanuló neve *</label>
+          <input type="text" id="student2-input" class="paper-input" placeholder="Pl. Tóth Bence"
+            onkeydown="if(event.key==='Enter') startEscapeRoom()" />
+        </div>
+      </div>
+
+      <div id="start-error" class="alert-box alert-error hidden" style="margin-bottom: 14px;">
+        ⚠️ Kérlek, mindkét tanuló nevét írjátok be a kezdéshez!
+      </div>
+
+      <button type="button" class="btn btn-dark" style="width: 100%; padding: 14px; font-size: 1rem;" onclick="startEscapeRoom()">
+        🗝️ Belépés az 1. szobába
+      </button>
+    </section>
+
+    <!-- 1. SZOBA: IDŐRENDI ÉS OK-OKOZATI KÁRTYARENDEZŐ -->
+    <section id="screen-1" class="dossier-card hidden">
+      <div class="dossier-header">
+        <span class="room-badge">1. szoba · 1956. november</span>
+        <span class="stamp-classified">Időrendi akták</span>
+      </div>
+      <h2>A hatalomátvétel és a menekülthullám</h2>
+      <div class="briefing-box">
+        <strong>Feladat:</strong> Rendezzétek helyes időrendi és ok-okozati sorrendbe a forradalom leverése körüli napok eseményeit (felül legyen a legkorábbi, alul a legkésőbbi)! Használjátok a nyilakat vagy húzzátok a kártyákat a helyükre. A helyes sorrendben a kártyák sarokszámai kiadják a 2. szoba kódját.
+      </div>
+
+      <div id="room1-list" class="order-list"></div>
+
+      <button type="button" class="btn btn-amber" onclick="checkRoom1()">
+        🔍 Sorrend ellenőrzése
+      </button>
+      <div id="room1-feedback" class="alert-box hidden"></div>
+
+      <!-- Zsilip a 2. szobába -->
+      <div id="gate-1" class="code-gate-box">
+        <div id="reveal-1" class="revealed-code-banner hidden">
+          <span>🔓 Az akták feltárultak! A 2. szoba nyitókódja:</span>
+          <span class="code-big">7419</span>
+        </div>
+        <div class="field-label" style="color: #d1d5db;">2. szoba zsilipkódja (az előző feladat eredménye):</div>
+        <div class="gate-input-row">
+          <input type="text" id="code-input-1" class="gate-code-input" maxlength="6" placeholder="KÓD"
+            onkeydown="if(event.key==='Enter') unlockNextRoom(1)" />
+          <button type="button" class="btn btn-green" onclick="unlockNextRoom(1)">
+            Tovább a 2. szobába →
+          </button>
+        </div>
+        <div id="gate-err-1" class="alert-box alert-error hidden"></div>
+      </div>
+    </section>
+
+    <!-- 2. SZOBA: CENZÚRÁZOTT JELENTÉS DEKÓDOLÓJA -->
+    <section id="screen-2" class="dossier-card hidden">
+      <div class="dossier-header">
+        <span class="room-badge">2. szoba · 1956. december</span>
+        <span class="stamp-classified">Cenzúrázott jelentés</span>
+      </div>
+      <h2>A karhatalom kiépítése és a decemberi fordulat</h2>
+      <div class="briefing-box">
+        <strong>Feladat:</strong> Egy korabeli jelentésből 4 kulcsszót kitakartak. Kattintsatok egy üres mezőre, majd válasszátok ki hozzá a megfelelő fogalmat az alsó szóbankból! A 4 beillesztett szó <strong>kezdőbetűje</strong> sorrendben adja a 3. szoba kódját.
+      </div>
+
+      <div class="report-sheet">
+        A kádári rezsim volt ÁVH-sokból és a forradalomban részt nem vett kommunistákból megszervezte saját karhatalmi bázisát, akiket a szovjet vattabélésű kabátról
+        <span class="blank-slot active-slot" id="slot-0" onclick="selectBlankSlot(0)">[1. hiányzó szó]</span>
+        néven ismertek (belőlük alakult meg 1957-ben a munkásőrség). Az MSZMP 1956. decemberi pártértekezlete a forradalmat hivatalosan
+        <span class="blank-slot" id="slot-1" onclick="selectBlankSlot(1)">[2. hiányzó szó]</span>
+        minősítéssel illette. Decemberben feloszlatták a munkástanácsokat, vezetőiket pedig tárgyalás ürügyén a
+        <span class="blank-slot" id="slot-2" onclick="selectBlankSlot(2)">[3. hiányzó szó]</span>
+        épületébe hívták, ahol letartóztatták őket. Marosán György kiadta a jelszót: <em>„Mától kezdve
+        <span class="blank-slot" id="slot-3" onclick="selectBlankSlot(3)">[4. hiányzó szó]</span>!”</em>
+      </div>
+
+      <div class="field-label">Választható fogalmak (kattints a beillesztéshez):</div>
+      <div id="room2-bank" class="word-bank"></div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <button type="button" class="btn btn-amber" onclick="checkRoom2()">
+          🔍 Jelentés dekódolása
+        </button>
+        <button type="button" class="btn btn-outline-paper" onclick="resetRoom2()">
+          ↺ Mezők törlése
+        </button>
+      </div>
+      <div id="room2-feedback" class="alert-box hidden"></div>
+
+      <!-- Zsilip a 3. szobába -->
+      <div id="gate-2" class="code-gate-box">
+        <div id="reveal-2" class="revealed-code-banner hidden">
+          <span>🔓 A négy kezdőbetű (P–E–P–L) kiadja a 3. szoba kódját:</span>
+          <span class="code-big">PEPL</span>
+        </div>
+        <div class="field-label" style="color: #d1d5db;">3. szoba zsilipkódja (4 betűs kód):</div>
+        <div class="gate-input-row">
+          <input type="text" id="code-input-2" class="gate-code-input" maxlength="6" placeholder="KÓD"
+            onkeydown="if(event.key==='Enter') unlockNextRoom(2)" />
+          <button type="button" class="btn btn-green" onclick="unlockNextRoom(2)">
+            Tovább a 3. szobába →
+          </button>
+        </div>
+        <div id="gate-err-2" class="alert-box alert-error hidden"></div>
+      </div>
+    </section>
+
+    <!-- 3. SZOBA: A DECEMBERI SORTÜZEK KAPCSOLÓPANELJE -->
+    <section id="screen-3" class="dossier-card hidden">
+      <div class="dossier-header">
+        <span class="room-badge">3. szoba · 1956. dec. 6–12.</span>
+        <span class="stamp-classified">Karhatalmi táviratok</span>
+      </div>
+      <h2>A decemberi sortüzek térképe</h2>
+      <div class="briefing-box">
+        <strong>Feladat:</strong> Állítsátok be minden helyszínnél azt a decemberi napot, amikor a halálos áldozatokat követelő összecsapás vagy sortűz elkezdődött! (A decemberi karhatalmi erőszaknak országszerte több mint 80 halálos áldozata volt; többek között Pécsett, Gyomán, Zalaegerszegen, Hódmezővásárhelyen is bevetették őket, Kecskeméten vagy Csongrádon pedig repülőgépről is lőttek.) A 4 helyszín dátumszámai egymás után kiadják a 4. szoba kódját.
+      </div>
+
+      <div id="room3-grid" class="dispatch-grid"></div>
+
+      <button type="button" class="btn btn-amber" onclick="checkRoom3()">
+        🔍 Dátumok hitelesítése
+      </button>
+      <div id="room3-feedback" class="alert-box hidden"></div>
+
+      <!-- Zsilip a 4. szobába -->
+      <div id="gate-3" class="code-gate-box">
+        <div id="reveal-3" class="revealed-code-banner hidden">
+          <span>🔓 A táviratok hitelesítve! A 4. szoba nyitókódja:</span>
+          <span class="code-big">681011</span>
+        </div>
+        <div class="field-label" style="color: #d1d5db;">4. szoba zsilipkódja (6 számjegyű dátumsor):</div>
+        <div class="gate-input-row">
+          <input type="text" id="code-input-3" class="gate-code-input" maxlength="8" placeholder="KÓD"
+            onkeydown="if(event.key==='Enter') unlockNextRoom(3)" />
+          <button type="button" class="btn btn-green" onclick="unlockNextRoom(3)">
+            Tovább a 4. szobába →
+          </button>
+        </div>
+        <div id="gate-err-3" class="alert-box alert-error hidden"></div>
+      </div>
+    </section>
+
+    <!-- 4. SZOBA: 4 TÁRCSÁS KOMBINÁCIÓS ZÁR -->
+    <section id="screen-4" class="dossier-card hidden">
+      <div class="dossier-header">
+        <span class="room-badge">4. szoba · 1957-től</span>
+        <span class="stamp-classified">Statisztikai mérleg</span>
+      </div>
+      <h2>A megtorlás számadatai – Kombinációs zár</h2>
+      <div class="briefing-box">
+        <strong>Feladat:</strong> Forgassátok a négy számjegytárcsát a megfelelő értékre a megtorlás statisztikái alapján! A beállított 4 számjegy egyben az 5. szoba nyitókódja is.
+      </div>
+
+      <div id="room4-dials" class="combo-grid"></div>
+
+      <button type="button" class="btn btn-amber" onclick="checkRoom4()">
+        🔍 Kombinációs zár ellenőrzése
+      </button>
+      <div id="room4-feedback" class="alert-box hidden"></div>
+
+      <!-- Zsilip az 5. szobába -->
+      <div id="gate-4" class="code-gate-box">
+        <div id="reveal-4" class="revealed-code-banner hidden">
+          <span>🔓 A zár kattant! Az 5. szoba nyitókódja:</span>
+          <span class="code-big">3216</span>
+        </div>
+        <div class="field-label" style="color: #d1d5db;">5. szoba zsilipkódja (4 számjegy):</div>
+        <div class="gate-input-row">
+          <input type="text" id="code-input-4" class="gate-code-input" maxlength="6" placeholder="KÓD"
+            onkeydown="if(event.key==='Enter') unlockNextRoom(4)" />
+          <button type="button" class="btn btn-green" onclick="unlockNextRoom(4)">
+            Tovább az 5. szobába →
+          </button>
+        </div>
+        <div id="gate-err-4" class="alert-box alert-error hidden"></div>
+      </div>
+    </section>
+
+    <!-- 5. SZOBA: SZEMÉLYI AKTÁK SZORTÍROZÁSA + ÉVSZÁMZÁR -->
+    <section id="screen-5" class="dossier-card hidden">
+      <div class="dossier-header">
+        <span class="room-badge">5. szoba · Zárt tárgyalás</span>
+        <span class="stamp-classified">Személyi dossziék</span>
+      </div>
+      <h2>Nagy Imre és társai pere</h2>
+      <div class="briefing-box">
+        <strong>Feladat:</strong> Nagy Imrét és társait a jugoszláv követségről való kicsalásuk után Romániába szállították, majd hazahozataluk után titkos, zárt tárgyaláson ítélkeztek felettük. Válogassátok szét az 5 személyi aktát a sorsuk szerint, és állítsátok be a zárt tárgyalás évszámát! A <strong>négy kivégzett személy aktaszáma</strong> növekvő sorrendben, kiegészítve az <strong>évszám utolsó két számjegyével</strong> adja a végső kijutási kódot.
+      </div>
+
+      <div id="room5-files" class="files-pool"></div>
+
+      <div class="year-lock-row">
+        <span style="font-weight: 800; font-size: 0.94rem;">Melyik évben ítélték el őket zárt tárgyaláson?</span>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <span style="font-weight: 900; font-size: 1.15rem;">19</span>
+          <button type="button" class="arrow-btn" onclick="changeRoom5Year(-1)">−</button>
+          <span id="room5-year-val" style="font-weight: 900; font-size: 1.2rem; min-width: 34px; text-align: center; background: #fff; padding: 3px 8px; border-radius: 7px; border: 1.5px solid #78350f;">56</span>
+          <button type="button" class="arrow-btn" onclick="changeRoom5Year(1)">+</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-amber" onclick="checkRoom5()">
+        🔍 Akták és évszám hitelesítése
+      </button>
+      <div id="room5-feedback" class="alert-box hidden"></div>
+
+      <!-- Végső kijutási zsilip -->
+      <div id="gate-5" class="code-gate-box">
+        <div id="reveal-5" class="revealed-code-banner hidden">
+          <span>🔓 Az utolsó páncélajtó kódja (kivégzettek aktaszámai + évszám):</span>
+          <span class="code-big">134558</span>
+        </div>
+        <div class="field-label" style="color: #d1d5db;">Végső kijutási kód (6 számjegy):</div>
+        <div class="gate-input-row">
+          <input type="text" id="code-input-5" class="gate-code-input" maxlength="8" placeholder="KÓD"
+            onkeydown="if(event.key==='Enter') unlockNextRoom(5)" />
+          <button type="button" class="btn btn-green" onclick="unlockNextRoom(5)">
+            🚪 Kijutás az Irattárból →
+          </button>
+        </div>
+        <div id="gate-err-5" class="alert-box alert-error hidden"></div>
+      </div>
+    </section>
+
+    <!-- 6. ZÁRÓKÉPERNYŐ: EREDMÉNYEK ÉS GOOGLE SHEET MENTÉS -->
+    <section id="screen-6" class="dossier-card hidden">
+      <div class="dossier-header">
+        <span class="room-badge" style="background: #15803d; color: #ffffff;">Küldetés teljesítve</span>
+        <span class="stamp-classified" style="border-color: #15803d; color: #15803d;">Irattár elhagyva</span>
+      </div>
+      <h2>Gratulálunk, sikeresen kijutottatok a szabadulószobából!</h2>
+      <p style="color: #44403c; margin-bottom: 12px;">
+        Páros tagjai: <strong id="final-names-display"></strong>
+      </p>
+
+      <div id="save-status-banner" class="alert-box alert-success">
+        ⏳ Eredmények továbbítása a tanári Google Táblázatba...
+      </div>
+
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Állomás</th>
+            <th>Témakör</th>
+            <th>Eltöltött idő</th>
+          </tr>
+        </thead>
+        <tbody id="final-times-tbody"></tbody>
+      </table>
+
+      <button type="button" class="btn btn-dark" style="width: 100%; margin-top: 10px;" onclick="resetEntireGame()">
+        🔄 Új páros indítása
+      </button>
+    </section>
+  </div>
+
+  <!-- TANÁRI PIN MODAL -->
+  <div id="teacher-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin-bottom: 8px; font-size: 1.15rem;">🎓 Tanári kezelőfelület belépés</h3>
+      <p style="font-size: 0.86rem; color: #d1d5db; margin-bottom: 14px;">
+        Add meg a tanári PIN-kódot, hogy szabadon válthass a szobák között órai kivetítéshez és megoldásmutatáshoz.
+      </p>
+      <input type="password" id="teacher-pin-input" class="gate-code-input" style="width: 100%; margin-bottom: 10px;"
+        placeholder="PIN-kód" onkeydown="if(event.key==='Enter') verifyTeacherPin()" />
+      <div id="teacher-pin-error" class="alert-box alert-error hidden" style="margin-bottom: 10px;">
+        ⚠️ Hibás tanári PIN-kód!
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="t-btn" onclick="closeTeacherModal()">Mégse</button>
+        <button type="button" class="btn btn-amber" style="padding: 8px 16px;" onclick="verifyTeacherPin()">Belépés</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. IDE ILLESZD BE A GOOGLE APPS SCRIPT WEBALKALMAZÁS (/exec) LINKJÉT!
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhKwZtpAjD6gbuNNtKPuojfOCn1zs7Yquv44378XQDVgeLpdTcRYg2zWEbZtVQZ_d7/exec";
+
+    // =========================================================================
+    // 2. TANÁRI KEZELŐFELÜLET BELÉPÉSI PIN-KÓDJA (órai kivetítéshez)
+    // =========================================================================
+    const TEACHER_PIN = "1956";
+
+    const ROOM_CODES = {
+      1: "7419",
+      2: "PEPL",
+      3: "681011",
+      4: "3216",
+      5: "134558"
+    };
+
+    const TEACHER_SOLUTIONS = {
+      0: "Kezdőlap: Páros két nevének megadása után indul az 1. szoba és az időmérés.",
+      1: "1. szoba helyes sorrendje: [7] Nagy Imre a jugoszláv követségre menekül → [4] Kádár János nov. 7-én Budapestre érkezik → [1] Több mint 200 ezer menekült távozik (főleg Ausztriába) → [9] Megalakul a Nagy-budapesti Központi Munkástanács és sztrájkok indulnak. | Nyitókód: 7419",
+      2: "2. szoba hiányzó szavai: 1. PUFAJKÁSOK · 2. ELLENFORRADALOM · 3. PARLAMENT · 4. LÖVÜNK | Kezdőbetűk (kód): PEPL",
+      3: "3. szoba dátumai: Budapest (Nyugati pu.): dec. 6. · Salgótarján: dec. 8. · Miskolc: dec. 10. · Eger: dec. 11. | Nyitókód: 681011",
+      4: "4. szoba tárcsái: Kivégzettek: 3(00+) · Szabadságvesztés: 2(2 000) · Internáltak: 1(3 000) · Egyetemi tiltás az 196(0-as) évek közepéig | Nyitókód: 3216",
+      5: "5. szoba szortírozása: Zárt tárgyaláson kivégezve: [1] Nagy Imre, [3] Maléter Pál, [4] Gimes Miklós, [5] Szilágyi József · Fogságban (kényszertáplálás következtében) meghalt: [2] Losonczy Géza · Évszám: 1958 | Végső kód: 134558",
+      6: "Záróképernyő: A tanulópár nevei és az egyes szobákban mért idők automatikusan rögzülnek a Google Táblázatban."
+    };
+
+    let student1Name = "";
+    let student2Name = "";
+    let currentScreen = 0; // 0: start, 1..5: rooms, 6: summary
+    let roomSeconds = [0, 0, 0, 0, 0];
+    let mainTimer = null;
+    let isTeacherMode = false;
+    let solutionVisible = false;
+    let resultSubmitted = false;
+
+    // --- 1. SZOBA ADATAI ---
+    const ROOM1_INITIAL = [
+      { id: "1", text: "Több mint 200 ezer ember hagyja el az országot; döntő többségük Ausztriába távozik, ahol menekülttáborokban várják a befogadó országok kvótáit." },
+      { id: "9", text: "A társadalmi elutasítottság közepette megalakul a Nagy-budapesti Központi Munkástanács, amelynek felhívására sztrájkba lépnek a gyárak és a budapesti tömegközlekedés dolgozói." },
+      { id: "7", text: "Nagy Imre nem mond le, de közvetlen munkatársaival együtt Jugoszlávia budapesti követségére menekül." },
+      { id: "4", text: "A Moszkvában kiszemelt Kádár János 1956. november 7-én érkezik Budapestre a még csak papíron létező Forradalmi Munkás-Paraszt Kormány élén." }
+    ];
+    let room1Items = [];
+    let dragSrcIndex = null;
+
+    // --- 2. SZOBA ADATAI ---
+    const ROOM2_BANK = [
+      "PUFAJKÁSOK",
+      "ELLENFORRADALOM",
+      "PARLAMENT",
+      "LÖVÜNK",
+      "MUNKÁSŐRSÉG",
+      "FORRADALOM",
+      "RÁDIÓ",
+      "TÁRGYALUNK"
+    ];
+    let room2Slots = [null, null, null, null];
+    let activeBlankIdx = 0;
+
+    // --- 3. SZOBA ADATAI ---
+    const ROOM3_LOCATIONS = [
+      { id: "bp", city: "Budapest (Nyugati pályaudvar)", desc: "Provokatív vörös zászlós tüntetés, amely verekedéssé, majd halálos lövöldözéssé fajult.", correctDay: 6 },
+      { id: "salgo", city: "Salgótarján", desc: "Golyózápor a fegyvertelen tömegre, amely félszáznál is több halálos áldozattal járt.", correctDay: 8 },
+      { id: "miskolc", city: "Miskolc", desc: "Halálos áldozatokat is követelő tüntetés és karhatalmi fellépés.", correctDay: 10 },
+      { id: "eger", city: "Eger", desc: "Kétnapos, halálos áldozatokkal járó tüntetéssorozat első napja.", correctDay: 11 }
+    ];
+    let room3Days = [1, 1, 1, 1];
+
+    // --- 4. SZOBA ADATAI ---
+    const ROOM4_DIALS = [
+      { question: "Kivégzett forradalmárok száma (több mint ... fő)", unitDisplay: "X00+ fő", correct: 3 },
+      { question: "Szabadságvesztésre ítéltek száma", unitDisplay: "X2 000 fő", correct: 2 },
+      { question: "Internáltak száma", unitDisplay: "X3 000 fő", correct: 1 },
+      { question: "Meddig nem nyerhettek felvételt főiskolákra/egyetemekre a perbe fogottak gyermekei?", unitDisplay: "19X0-es évek közepe", correct: 6 }
+    ];
+    let room4Values = [0, 0, 0, 0];
+
+    // --- 5. SZOBA ADATAI ---
+    const ROOM5_PEOPLE = [
+      { num: 1, name: "Nagy Imre", correct: "exec" },
+      { num: 2, name: "Losonczy Géza", correct: "prison" },
+      { num: 3, name: "Maléter Pál", correct: "exec" },
+      { num: 4, name: "Gimes Miklós", correct: "exec" },
+      { num: 5, name: "Szilágyi József", correct: "exec" }
+    ];
+    let room5Assignments = {};
+    let room5Year = 56;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatTimestamp(dateObj) {
+      const y = dateObj.getFullYear();
+      const mo = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      const h = String(dateObj.getHours()).padStart(2, "0");
+      const mi = String(dateObj.getMinutes()).padStart(2, "0");
+      return `${y}.${mo}.${d}. ${h}:${mi}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function initAllPuzzles() {
+      room1Items = ROOM1_INITIAL.map(x => ({ ...x }));
+      room2Slots = [null, null, null, null];
+      activeBlankIdx = 0;
+      room3Days = [1, 1, 1, 1];
+      room4Values = [0, 0, 0, 0];
+      room5Assignments = {};
+      room5Year = 56;
+
+      for (let r = 1; r <= 5; r++) {
+        document.getElementById(`reveal-${r}`).classList.add("hidden");
+        document.getElementById(`gate-${r}`).classList.remove("unlocked-ready");
+        document.getElementById(`code-input-${r}`).value = "";
+        document.getElementById(`gate-err-${r}`).classList.add("hidden");
+        document.getElementById(`room${r}-feedback`).classList.add("hidden");
+      }
+
+      renderRoom1();
+      renderRoom2();
+      renderRoom3();
+      renderRoom4();
+      renderRoom5();
+    }
+
+    function showScreen(screenIdx) {
+      currentScreen = screenIdx;
+      for (let i = 0; i <= 6; i++) {
+        document.getElementById(`screen-${i}`).classList.toggle("hidden", i !== screenIdx);
+        const tbtn = document.getElementById(`tnav-${i}`);
+        if (tbtn) tbtn.classList.toggle("active", i === screenIdx);
+      }
+
+      const hud = document.getElementById("hud-bar");
+      if (screenIdx >= 1 && screenIdx <= 5) {
+        hud.classList.remove("hidden");
+        for (let s = 1; s <= 5; s++) {
+          const pill = document.getElementById(`step-${s}`);
+          pill.classList.remove("done", "current");
+          if (s < screenIdx) pill.classList.add("done");
+          if (s === screenIdx) pill.classList.add("current");
+        }
+        updateHudTimers();
+      } else {
+        hud.classList.add("hidden");
+      }
+
+      if (solutionVisible) {
+        updateTeacherSolutionText();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHudTimers() {
+      if (currentScreen >= 1 && currentScreen <= 5) {
+        const idx = currentScreen - 1;
+        document.getElementById("hud-room-timer").textContent = formatTime(roomSeconds[idx]);
+        const total = roomSeconds.reduce((a, b) => a + b, 0);
+        document.getElementById("hud-total-timer").textContent = formatTime(total);
+      }
+    }
+
+    function startEscapeRoom() {
+      const s1 = document.getElementById("student1-input").value.trim();
+      const s2 = document.getElementById("student2-input").value.trim();
+      const err = document.getElementById("start-error");
+
+      if (!s1 || !s2) {
+        err.classList.remove("hidden");
+        return;
+      }
+
+      err.classList.add("hidden");
+      student1Name = s1;
+      student2Name = s2;
+      roomSeconds = [0, 0, 0, 0, 0];
+      resultSubmitted = false;
+
+      document.getElementById("hud-names").textContent = `${student1Name} & ${student2Name}`;
+      initAllPuzzles();
+      showScreen(1);
+
+      clearInterval(mainTimer);
+      mainTimer = setInterval(() => {
+        if (!isTeacherMode && currentScreen >= 1 && currentScreen <= 5) {
+          roomSeconds[currentScreen - 1]++;
+          updateHudTimers();
+        }
+      }, 1000);
+    }
+
+    function unlockNextRoom(roomNum) {
+      const inputEl = document.getElementById(`code-input-${roomNum}`);
+      const errEl = document.getElementById(`gate-err-${roomNum}`);
+      const entered = inputEl.value.trim().toUpperCase();
+      const expected = ROOM_CODES[roomNum];
+
+      if (entered !== expected) {
+        errEl.textContent = "❌ Hibás nyitókód! Oldjátok meg a fenti feladatot, és írjátok be a feltárt kódot.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      if (roomNum < 5) {
+        showScreen(roomNum + 1);
+      } else {
+        completeEscapeRoom();
+      }
+    }
+
+    // =========================================================================
+    // 1. SZOBA LOGIKA
+    // =========================================================================
+    function renderRoom1() {
+      const list = document.getElementById("room1-list");
+      list.innerHTML = room1Items.map((item, idx) => `
+        <div class="order-item" draggable="true"
+             ondragstart="onDragStartR1(${idx})"
+             ondragover="event.preventDefault()"
+             ondrop="onDropR1(${idx})">
+          <div class="order-num-badge">${item.id}</div>
+          <div class="order-text">${escapeHtml(item.text)}</div>
+          <div class="order-arrows">
+            <button type="button" class="arrow-btn" onclick="moveRoom1(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>▲</button>
+            <button type="button" class="arrow-btn" onclick="moveRoom1(${idx}, 1)" ${idx === room1Items.length - 1 ? "disabled" : ""}>▼</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function moveRoom1(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= room1Items.length) return;
+      [room1Items[index], room1Items[target]] = [room1Items[target], room1Items[index]];
+      renderRoom1();
+    }
+
+    function onDragStartR1(idx) {
+      dragSrcIndex = idx;
+    }
+
+    function onDropR1(targetIdx) {
+      if (dragSrcIndex === null || dragSrcIndex === targetIdx) return;
+      const [moved] = room1Items.splice(dragSrcIndex, 1);
+      room1Items.splice(targetIdx, 0, moved);
+      dragSrcIndex = null;
+      renderRoom1();
+    }
+
+    function checkRoom1() {
+      const codeAttempt = room1Items.map(x => x.id).join("");
+      const fb = document.getElementById("room1-feedback");
+      if (codeAttempt === ROOM_CODES[1]) {
+        fb.className = "alert-box alert-success";
+        fb.textContent = "✅ Helyes időrend! A sarokszámokból kiolvasható kód megnyitja a 2. szoba zsilipjét.";
+        fb.classList.remove("hidden");
+        document.getElementById("reveal-1").classList.remove("hidden");
+        document.getElementById("gate-1").classList.add("unlocked-ready");
+      } else {
+        fb.className = "alert-box alert-error";
+        fb.textContent = "❌ A sorrend még nem pontos. Gondoljátok végig: mi történt a szovjet támadás napján, mikor érkezett Kádár, és mi követte ezeket!";
+        fb.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 2. SZOBA LOGIKA
+    // =========================================================================
+    function renderRoom2() {
+      for (let i = 0; i < 4; i++) {
+        const slotEl = document.getElementById(`slot-${i}`);
+        const val = room2Slots[i];
+        slotEl.textContent = val ? val : `[${i + 1}. hiányzó szó]`;
+        slotEl.classList.toggle("filled", Boolean(val));
+        slotEl.classList.toggle("active-slot", i === activeBlankIdx);
+      }
+
+      const bankEl = document.getElementById("room2-bank");
+      bankEl.innerHTML = ROOM2_BANK.map(word => `
+        <button type="button" class="bank-chip" onclick="pickWordRoom2('${word}')">${word}</button>
+      `).join("");
+    }
+
+    function selectBlankSlot(idx) {
+      activeBlankIdx = idx;
+      renderRoom2();
+    }
+
+    function pickWordRoom2(word) {
+      room2Slots[activeBlankIdx] = word;
+      const nextEmpty = room2Slots.findIndex(v => v === null);
+      if (nextEmpty !== -1) {
+        activeBlankIdx = nextEmpty;
+      }
+      renderRoom2();
+    }
+
+    function resetRoom2() {
+      room2Slots = [null, null, null, null];
+      activeBlankIdx = 0;
+      document.getElementById("room2-feedback").classList.add("hidden");
+      renderRoom2();
+    }
+
+    function checkRoom2() {
+      const fb = document.getElementById("room2-feedback");
+      if (room2Slots.some(v => !v)) {
+        fb.className = "alert-box alert-error";
+        fb.textContent = "⚠️ Mind a 4 hiányzó szót töltsétek ki az ellenőrzés előtt!";
+        fb.classList.remove("hidden");
+        return;
+      }
+
+      const expected = ["PUFAJKÁSOK", "ELLENFORRADALOM", "PARLAMENT", "LÖVÜNK"];
+      const ok = expected.every((w, i) => room2Slots[i] === w);
+
+      if (ok) {
+        fb.className = "alert-box alert-success";
+        fb.textContent = "✅ A jelentés helyreállítva! A négy szó kezdőbetűje adja a 3. szoba kódját.";
+        fb.classList.remove("hidden");
+        document.getElementById("reveal-2").classList.remove("hidden");
+        document.getElementById("gate-2").classList.add("unlocked-ready");
+      } else {
+        fb.className = "alert-box alert-error";
+        fb.textContent = "❌ Legalább egy fogalom nem illik a szövegkörnyezetbe. Ellenőrizzétek újra!";
+        fb.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 3. SZOBA LOGIKA
+    // =========================================================================
+    function renderRoom3() {
+      const grid = document.getElementById("room3-grid");
+      grid.innerHTML = ROOM3_LOCATIONS.map((loc, idx) => `
+        <div class="dispatch-card">
+          <div>
+            <div class="dispatch-city">${escapeHtml(loc.city)}</div>
+            <div class="dispatch-desc">${escapeHtml(loc.desc)}</div>
+          </div>
+          <div class="date-dial-row">
+            <button type="button" class="arrow-btn" onclick="stepRoom3(${idx}, -1)">−</button>
+            <span class="date-value">1956. dec. ${room3Days[idx]}.</span>
+            <button type="button" class="arrow-btn" onclick="stepRoom3(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function stepRoom3(idx, delta) {
+      let next = room3Days[idx] + delta;
+      if (next < 1) next = 15;
+      if (next > 15) next = 1;
+      room3Days[idx] = next;
+      renderRoom3();
+    }
+
+    function checkRoom3() {
+      const fb = document.getElementById("room3-feedback");
+      const ok = ROOM3_LOCATIONS.every((loc, i) => room3Days[i] === loc.correctDay);
+
+      if (ok) {
+        fb.className = "alert-box alert-success";
+        fb.textContent = "✅ Minden helyszín dátuma pontos! A dátumszámokból összeállt a 4. szoba kódja.";
+        fb.classList.remove("hidden");
+        document.getElementById("reveal-3").classList.remove("hidden");
+        document.getElementById("gate-3").classList.add("unlocked-ready");
+      } else {
+        fb.className = "alert-box alert-error";
+        fb.textContent = "❌ Valamelyik városnál nem a megfelelő decemberi napot állítottátok be!";
+        fb.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 4. SZOBA LOGIKA
+    // =========================================================================
+    function renderRoom4() {
+      const container = document.getElementById("room4-dials");
+      container.innerHTML = ROOM4_DIALS.map((d, idx) => `
+        <div class="dial-box">
+          <div class="dial-question">${escapeHtml(d.question)}</div>
+          <div class="dial-unit-hint">${escapeHtml(d.unitDisplay)}</div>
+          <div class="dial-controls">
+            <button type="button" class="dial-btn" onclick="stepRoom4(${idx}, -1)">−</button>
+            <div class="dial-digit">${room4Values[idx]}</div>
+            <button type="button" class="dial-btn" onclick="stepRoom4(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function stepRoom4(idx, delta) {
+      room4Values[idx] = (room4Values[idx] + delta + 10) % 10;
+      renderRoom4();
+    }
+
+    function checkRoom4() {
+      const fb = document.getElementById("room4-feedback");
+      const ok = ROOM4_DIALS.every((d, i) => room4Values[i] === d.correct);
+
+      if (ok) {
+        fb.className = "alert-box alert-success";
+        fb.textContent = "✅ A kombinációs zár kinyílt! A négy számjegy nyitja az 5. szobát.";
+        fb.classList.remove("hidden");
+        document.getElementById("reveal-4").classList.remove("hidden");
+        document.getElementById("gate-4").classList.add("unlocked-ready");
+      } else {
+        fb.className = "alert-box alert-error";
+        fb.textContent = "❌ A zár nem nyílik. Ellenőrizzétek a kivégzettek, elítéltek, internáltak számát és az egyetemi tiltás végét!";
+        fb.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 5. SZOBA LOGIKA
+    // =========================================================================
+    function renderRoom5() {
+      const pool = document.getElementById("room5-files");
+      pool.innerHTML = ROOM5_PEOPLE.map(p => {
+        const choice = room5Assignments[p.num] || "";
+        return `
+          <div class="person-file-card">
+            <div class="person-title">[${p.num}] ${escapeHtml(p.name)}</div>
+            <div class="person-actions">
+              <button type="button"
+                class="folder-choice-btn ${choice === "exec" ? "selected-exec" : ""}"
+                onclick="assignPerson5(${p.num}, 'exec')">
+                ⚖️ Kivégezve
+              </button>
+              <button type="button"
+                class="folder-choice-btn ${choice === "prison" ? "selected-prison" : ""}"
+                onclick="assignPerson5(${p.num}, 'prison')">
+                🏥 Fogságban meghalt
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("room5-year-val").textContent = room5Year;
+    }
+
+    function assignPerson5(num, status) {
+      room5Assignments[num] = status;
+      renderRoom5();
+    }
+
+    function changeRoom5Year(delta) {
+      room5Year += delta;
+      if (room5Year < 56) room5Year = 62;
+      if (room5Year > 62) room5Year = 56;
+      document.getElementById("room5-year-val").textContent = room5Year;
+    }
+
+    function checkRoom5() {
+      const fb = document.getElementById("room5-feedback");
+      if (Object.keys(room5Assignments).length < 5) {
+        fb.className = "alert-box alert-error";
+        fb.textContent = "⚠️ Mind az 5 személyi aktát soroljátok be a két kategória egyikébe!";
+        fb.classList.remove("hidden");
+        return;
+      }
+
+      const peopleOk = ROOM5_PEOPLE.every(p => room5Assignments[p.num] === p.correct);
+      const yearOk = room5Year === 58;
+
+      if (peopleOk && yearOk) {
+        fb.className = "alert-box alert-success";
+        fb.textContent = "✅ Pontos rekonstrukció! Írjátok be a végső kijutási kódot az irattár elhagyásához.";
+        fb.classList.remove("hidden");
+        document.getElementById("reveal-5").classList.remove("hidden");
+        document.getElementById("gate-5").classList.add("unlocked-ready");
+      } else {
+        fb.className = "alert-box alert-error";
+        fb.textContent = "❌ Valamelyik személy besorolása vagy a zárt tárgyalás évszáma nem pontos!";
+        fb.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // BEFEJEZÉS ÉS GOOGLE SHEET MENTÉS
+    // =========================================================================
+    async function completeEscapeRoom() {
+      clearInterval(mainTimer);
+      showScreen(6);
+
+      const roomTitles = [
+        "1. szoba – A hatalomátvétel és menekülthullám",
+        "2. szoba – A karhatalom és a decemberi fordulat",
+        "3. szoba – A decemberi sortüzek térképe",
+        "4. szoba – A megtorlás statisztikai mérlege",
+        "5. szoba – Nagy Imre és társai pere"
+      ];
+
+      const totalSec = roomSeconds.reduce((a, b) => a + b, 0);
+      const formattedRooms = roomSeconds.map(s => formatTime(s));
+      const totalFormatted = formatTime(totalSec);
+
+      document.getElementById("final-names-display").textContent =
+        isTeacherMode ? "Tanári bemutató" : `${student1Name} és ${student2Name}`;
+
+      const tbody = document.getElementById("final-times-tbody");
+      tbody.innerHTML = roomTitles.map((title, i) => `
+        <tr>
+          <td><strong>${i + 1}. állomás</strong></td>
+          <td>${escapeHtml(title)}</td>
+          <td><strong>${formattedRooms[i]}</strong></td>
+        </tr>
+      `).join("") + `
+        <tr style="background: #fef3c7;">
+          <td colspan="2"><strong>Összesített teljesítési idő</strong></td>
+          <td><strong>${totalFormatted}</strong></td>
+        </tr>
+      `;
+
+      const statusBanner = document.getElementById("save-status-banner");
+      if (isTeacherMode) {
+        statusBanner.className = "alert-box alert-success";
+        statusBanner.textContent = "🎓 Tanári bemutató módban vagytok – ez a megtekintés nem íródik be a Google Táblázatba.";
+        return;
+      }
+
+      if (resultSubmitted) return;
+      resultSubmitted = true;
+
+      if (!SCRIPT_URL || !SCRIPT_URL.startsWith("https://script.google.com/")) {
+        statusBanner.className = "alert-box alert-error";
+        statusBanner.textContent = "⚠️ A Google Apps Script link (SCRIPT_URL) még nincs beállítva a kódban.";
+        return;
+      }
+
+      statusBanner.className = "alert-box alert-success";
+      statusBanner.textContent = "⏳ Eredmények mentése a Google Táblázatba...";
+
+      const payload = {
+        timestamp: formatTimestamp(new Date()),
+        student1: student1Name,
+        student2: student2Name,
+        roomTimesFormatted: formattedRooms,
+        totalTimeFormatted: totalFormatted,
+        totalTimeSec: totalSec
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.status === "ok") {
+          statusBanner.textContent = "✅ Az eredményeitek (nevek és szobánkénti idők) sikeresen bekerültek a Google Táblázatba!";
+        } else {
+          throw new Error("Mentési hiba");
+        }
+      } catch (err) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          statusBanner.textContent = "✅ Az eredményeitek továbbításra kerültek a Google Táblázatba!";
+        } catch (e2) {
+          statusBanner.className = "alert-box alert-error";
+          statusBanner.textContent = "⚠️ Nem sikerült csatlakozni a Google Táblázathoz.";
+        }
+      }
+    }
+
+    function resetEntireGame() {
+      clearInterval(mainTimer);
+      document.getElementById("student1-input").value = "";
+      document.getElementById("student2-input").value = "";
+      roomSeconds = [0, 0, 0, 0, 0];
+      initAllPuzzles();
+      showScreen(0);
+    }
+
+    // =========================================================================
+    // TANÁRI KEZELŐFELÜLET (KIVETÍTÉSHEZ ÉS SZOBÁK KÖZÖTTI UGRÁSHOZ)
+    // =========================================================================
+    function openTeacherModal() {
+      if (isTeacherMode) {
+        document.getElementById("teacher-panel").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("teacher-pin-input").value = "";
+      document.getElementById("teacher-pin-error").classList.add("hidden");
+      document.getElementById("teacher-modal").classList.remove("hidden");
+      document.getElementById("teacher-pin-input").focus();
+    }
+
+    function closeTeacherModal() {
+      document.getElementById("teacher-modal").classList.add("hidden");
+    }
+
+    function verifyTeacherPin() {
+      const pin = document.getElementById("teacher-pin-input").value.trim();
+      if (pin !== TEACHER_PIN) {
+        document.getElementById("teacher-pin-error").classList.remove("hidden");
+        return;
+      }
+      closeTeacherModal();
+      isTeacherMode = true;
+      clearInterval(mainTimer);
+      document.getElementById("hud-names").textContent = "Tanári kivetítés";
+      document.getElementById("teacher-panel").classList.remove("hidden");
+      initAllPuzzles();
+      showScreen(currentScreen === 0 ? 1 : currentScreen);
+    }
+
+    function exitTeacherMode() {
+      isTeacherMode = false;
+      solutionVisible = false;
+      document.getElementById("teacher-solution-box").classList.add("hidden");
+      document.getElementById("teacher-panel").classList.add("hidden");
+      resetEntireGame();
+    }
+
+    function teacherJumpTo(screenIdx) {
+      if (!isTeacherMode) return;
+      if (screenIdx === 6) {
+        completeEscapeRoom();
+      } else {
+        showScreen(screenIdx);
+      }
+    }
+
+    function toggleTeacherSolution() {
+      solutionVisible = !solutionVisible;
+      const box = document.getElementById("teacher-solution-box");
+      if (solutionVisible) {
+        updateTeacherSolutionText();
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function updateTeacherSolutionText() {
+      const box = document.getElementById("teacher-solution-box");
+      box.textContent = TEACHER_SOLUTIONS[currentScreen] || "";
+    }
+
+    // Kezdeti inicializálás
+    initAllPuzzles();
+  </script>
+</body>
+</html>
